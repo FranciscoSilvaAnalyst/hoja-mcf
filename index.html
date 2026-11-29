@@ -109,18 +109,18 @@ input::placeholder{color:#6b7a8f}
 
 /* ---------- pestañas ---------- */
 nav.tabs{display:flex;gap:2px;max-width:1180px;margin:0 auto;padding:10px 16px 0}
-nav.tabs button{flex:0 1 180px;border:0;border-radius:0;background:transparent;color:var(--muted);font-size:17px;font-weight:700;position:relative;min-height:48px}
+nav.tabs button{flex:1;border:0;border-radius:0;background:transparent;color:var(--muted);font-size:17px;font-weight:700;position:relative;min-height:48px}
 nav.tabs button:hover{color:var(--blue-tx)}
 nav.tabs button.on{color:var(--blue-tx)}
-nav.tabs button.on::after{content:"";position:absolute;left:8px;right:8px;bottom:0;height:6px;border-top:1.5px solid var(--blue);background:repeating-linear-gradient(90deg,var(--blue) 0 8px,#fff 8px 13px)}
+nav.tabs button.on::after{content:"";position:absolute;left:50%;width:min(164px,100% - 16px);transform:translateX(-50%);bottom:0;height:6px;border-top:1.5px solid var(--blue);background:repeating-linear-gradient(90deg,var(--blue) 0 8px,#fff 8px 13px)}
 main{max-width:1180px;margin:0 auto;padding:0 16px 96px}
 main>section{border-top:1px solid var(--line-2);padding:18px 0 0}
 h3{margin:22px 0 10px;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);display:flex;align-items:baseline;gap:8px}
 h3:first-child{margin-top:0}
 h3 small{font-weight:500;text-transform:none;letter-spacing:0;font-size:14px}
-.pitchhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-.pitchhead h3{margin:0}
-.sysb{min-height:44px;padding:6px 12px;gap:6px;flex:none}
+.pitchcol h3.pitchtitle{margin:0 0 8px;min-height:22px;align-items:center;justify-content:center;text-align:center}
+.pitchcol .sysrow{margin-top:8px}
+.sysrow .c{font-size:24px}
 .note{font-size:14px;color:var(--muted);margin:8px 0}
 .note b{color:var(--ink)}
 
@@ -128,20 +128,28 @@ h3 small{font-weight:500;text-transform:none;letter-spacing:0;font-size:14px}
 .banner .ic{color:var(--blue-tx)}
 
 /* ---------- partido ---------- */
-.livegrid{display:grid;grid-template-columns:minmax(260px,350px) minmax(0,1fr);gap:24px;align-items:start}
+/* MCF a la izquierda · campo en el centro · rival a la derecha; mismas acciones a la misma altura */
+.livegrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,340px) minmax(0,1fr);gap:20px;align-items:start}
+.livegrid .evbtns{grid-template-columns:minmax(0,1fr)}
 .pitchcol{min-width:0}
 #pitch{background:repeating-linear-gradient(0deg,#3c9a4e 0 9.52%,#36904a 9.52% 19.04%);border-radius:12px;box-shadow:inset 0 0 0 4px rgba(255,255,255,.12)}
 #pitch .slot{width:84px}
-#pitch .tok{width:46px;height:46px;background:var(--blue);color:#fff;border:3px solid #fff;font-family:var(--num);font-weight:600;font-size:30px;line-height:1;padding-top:5px;box-shadow:0 3px 6px rgba(0,0,0,.3)}
+#pitch .tok{position:relative;width:46px;height:46px;background:var(--blue);color:#fff;border:3px solid #fff;font-family:var(--num);font-weight:600;font-size:30px;line-height:1;padding-top:5px;box-shadow:0 3px 6px rgba(0,0,0,.3)}
 #pitch .tok.gk{background:var(--navy);color:var(--cel)}
 #pitch .slot.empty .tok{background:rgba(255,255,255,.14);border:2px dashed rgba(255,255,255,.8);font-family:Barlow,sans-serif;font-size:11px;font-weight:700;padding:0;box-shadow:none}
 #pitch .slot.sel .tok{outline:4px solid var(--cel);outline-offset:2px}
 #pitch .slot.hurt .tok{border-color:#ffb547;box-shadow:0 0 0 4px var(--amber)}
 #pitch .tn{display:inline-block;max-width:100%;margin-top:4px;font-size:13px;font-weight:700;color:#fff;background:rgba(11,30,58,.82);padding:1px 7px;border-radius:4px;text-shadow:none}
 #pitch .tn:empty{display:none}
+/* goleadoras: balón junto al nombre (listas) y chapita en la ficha (campo) */
+.gb{display:inline-flex;align-items:center;gap:2px;margin-left:6px;vertical-align:-3px;color:var(--blue-tx)}
+.gb .ic{width:17px;height:17px}
+.gb b{font-family:var(--num);font-weight:600;font-size:19px;line-height:.8;padding-top:4px;font-variant-numeric:tabular-nums}
+#pitch .gb{position:absolute;top:-9px;left:calc(100% - 12px);margin:0;min-width:22px;height:22px;padding:0 3px;justify-content:center;border-radius:11px;background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.35)}
+#pitch .gb .ic{width:16px;height:16px}
+#pitch .gb b{font-size:17px;padding-top:3px}
 
-.acts{display:grid;gap:14px}
-.evcol h4{margin:0 0 8px;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--blue-tx);display:flex;align-items:center;gap:8px}
+.evcol h4{margin:0 0 8px;min-height:22px;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--blue-tx);display:flex;align-items:center;justify-content:center;gap:8px}
 .evcol h4 img{width:22px;height:22px;object-fit:contain}
 .evcol.riv h4{color:var(--slate-tx)}
 .evbtns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
@@ -284,10 +292,7 @@ h3 small{font-weight:500;text-transform:none;letter-spacing:0;font-size:14px}
   .score #score{font-size:58px}
   .score{min-height:70px;padding:0 14px}
   .evbtns{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .livegrid{grid-template-columns:minmax(220px,280px) minmax(0,1fr);gap:0 18px}
-  .listcol{display:contents}
-  .pitchcol,.acts{grid-row:1}
-  .listcol>h3,.listcol>.grid{grid-column:1/-1}
+  .livegrid{grid-template-columns:minmax(0,1fr) minmax(240px,280px) minmax(0,1fr);gap:14px}
   #pitch .slot{width:70px}
   #pitch .tok{width:40px;height:40px;font-size:26px}
   #pitch .tn{font-size:12px;padding:0 5px}
@@ -305,10 +310,10 @@ h3 small{font-weight:500;text-transform:none;letter-spacing:0;font-size:14px}
   .clock #time{font-size:54px}
   .ctl{order:4;flex-direction:column;align-items:stretch}
   .wins{flex-direction:row;justify-content:space-between}
-  .livegrid{grid-template-columns:1fr;gap:0}
-  .pitchcol,.acts{grid-row:auto}
-  .acts{margin-top:18px}
-  .pitchcol{position:static;max-width:380px;margin:0 auto;width:100%}
+  .livegrid{grid-template-columns:1fr;gap:18px}
+  .livegrid .evbtns{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .livegrid .evbtns.sysrow{grid-template-columns:minmax(0,1fr)}
+  .pitchcol{order:-1;position:static;max-width:380px;margin:0 auto;width:100%}
   .evbtns{grid-template-columns:repeat(2,minmax(0,1fr))}
   nav.tabs button{flex:1}
 }
@@ -363,7 +368,9 @@ h3 small{font-weight:500;text-transform:none;letter-spacing:0;font-size:14px}
 .sh-right table{width:100%}
 .sh-right table+.sh-cap,.sh-right table+table{margin-top:8px}
 .sh-right .sh-cap+table{margin-top:0}
-.sh-cap{font-weight:700;font-size:10px;text-align:center}
+.sh-cap{font-weight:700;font-size:10px;line-height:13px;height:13px;text-align:center}
+.sh-left{padding-top:16px}
+.sheet{zoom:var(--fit,1)}
 .box td{width:26px}
 .box th{font-weight:700;font-size:11px}
 .box .sub td{font-size:9.5px}
@@ -451,22 +458,18 @@ h3 small{font-weight:500;text-transform:none;letter-spacing:0;font-size:14px}
   <section id="tab-live">
     <div id="banner"></div>
     <div class="livegrid">
+      <div class="evcol mcf"><h4 id="evTL">Málaga CF</h4><div class="evbtns" id="evMcf"></div></div>
       <div class="pitchcol">
-        <div class="pitchhead"><h3 id="pitchTitle">Alineación inicial · 1-4-2-3-1</h3><button id="sysBtn" class="sysb" data-act="sys" title="Cambiar el sistema">Sistema</button></div>
+        <h3 id="pitchTitle" class="pitchtitle">Alineación inicial</h3>
         <div id="pitch" class="pitch"></div>
-        <p class="note" id="pitchHelp"></p>
+        <div class="evbtns sysrow"><button id="sysBtn" data-act="sys" title="Cambiar el sistema">Sistema</button></div>
       </div>
-      <div class="listcol">
-        <div class="acts">
-          <div class="evcol mcf"><h4 id="evTL">Málaga CF</h4><div class="evbtns" id="evMcf"></div></div>
-          <div class="evcol riv"><h4 id="evTR">Rival</h4><div class="evbtns" id="evRiv"></div></div>
-        </div>
-        <h3>Banquillo</h3>
-        <div id="bench" class="grid"></div>
-        <h3>En el campo <small id="nField"></small></h3>
-        <div id="field" class="grid"></div>
-      </div>
+      <div class="evcol riv"><h4 id="evTR">Rival</h4><div class="evbtns" id="evRiv"></div></div>
     </div>
+    <h3>Banquillo</h3>
+    <div id="bench" class="grid"></div>
+    <h3>En el campo <small id="nField"></small></h3>
+    <div id="field" class="grid"></div>
     <h3>Registro <small>Toca el minuto para corregirlo </small></h3>
     <ol id="log" class="log"></ol>
     <div class="endrow"><button data-act="new-match"><svg class="ic"><use href="#i-new"/></svg>Nuevo partido</button></div>
@@ -686,6 +689,17 @@ function score(){
   return {l: S.events.filter(e => e.type === 'gol' && e.team === 'mcf').length,
           r: S.events.filter(e => e.type === 'gol' && e.team === 'rival').length};
 }
+/* goleadoras del MCF (sin propia puerta): {pid: nº de goles} */
+function goalsBy(){
+  const g = {};
+  S.events.forEach(e => { if (e.type === 'gol' && e.team === 'mcf' && e.pid) g[e.pid] = (g[e.pid] || 0) + 1; });
+  return g;
+}
+const goalBadge = n => {
+  if (!n) return '';
+  const t = n > 1 ? `${n} goles` : '1 gol';
+  return `<span class="gb" title="${t}" aria-label="${t}">${ic('gol')}${n > 1 ? `<b>${n}</b>` : ''}</span>`;
+};
 
 /* ---------- alineación ---------- */
 function ensureFormation(){
@@ -737,11 +751,11 @@ const PITCH_SVG = `<svg class="lines" viewBox="0 0 68 105" preserveAspectRatio="
   <g fill="rgba(255,255,255,.85)"><circle cx="34" cy="52.5" r=".6"/><circle cx="34" cy="13" r=".5"/><circle cx="34" cy="92" r=".5"/></g></svg>`;
 let selSlot = null;
 function pitchHTML(map, small){
-  const hurt = new Set(activeAtts().map(a => a.pid));
+  const hurt = new Set(activeAtts().map(a => a.pid)), gl = small ? {} : goalsBy();
   return PITCH_SVG + sysSlots(curSys()).map(([k, l, x, y]) => {
     const p = map[k] && P(map[k]);
     return `<div class="slot ${p ? '' : 'empty'} ${!small && selSlot === k ? 'sel' : ''} ${!small && p && hurt.has(p.id) ? 'hurt' : ''}" data-slot="${k}" style="left:${x}%;top:${y}%">
-      <div class="tok ${k === 'por' ? 'gk' : ''}">${p ? esc(p.dorsal) : l}</div><div class="tn">${p ? esc(p.corto || p.nombre) : ''}</div></div>`;
+      <div class="tok ${k === 'por' ? 'gk' : ''}">${p ? esc(p.dorsal) + goalBadge(gl[p.id]) : l}</div><div class="tn">${p ? esc(p.corto || p.nombre) : ''}</div></div>`;
   }).join('');
 }
 function pitchMode(){ const ph = S.clock.phase; return ph === 'pre' ? 'pre' : ph === 'FIN' ? 'ro' : 'live'; }
@@ -750,12 +764,9 @@ function renderPitch(){
   const mode = pitchMode();
   if (mode === 'pre'){ ensureFormation(); curMap = S.formation; } else curMap = liveSlots();
   el('pitch').innerHTML = pitchHTML(curMap, false);
-  el('pitchTitle').textContent = (mode === 'pre' ? 'Alineación inicial · ' : 'En el campo ahora · ') + curSys();
-  el('sysBtn').innerHTML = ic('sys') + 'Sistema';
+  el('pitchTitle').textContent = mode === 'pre' ? 'Alineación inicial' : '';
+  el('sysBtn').innerHTML = ic('sys') + `<span class="l">Sistema</span><span class="c">${esc(curSys())}</span>`;
   el('sysBtn').disabled = mode === 'ro';
-  el('pitchHelp').innerHTML = mode === 'pre'
-    ? '<b>Arrastra</b> una jugadora sobre otra para intercambiar posiciones (o toca una y luego otra). Para cambiar una titular, toca una jugadora del banquillo.'
-    : mode === 'live' ? '<b>Toca</b> una jugadora para hacer un cambio · <b>arrastra</b> para cambiar su posición.' : 'Partido finalizado.';
 }
 function swapFormation(a, b){
   if (a === b){ renderPitch(); return; }
@@ -1011,7 +1022,7 @@ function updateClock(){
 }
 function renderPlayers(){
   renderPitch();
-  const d = derive(), atts = activeAtts();
+  const d = derive(), atts = activeAtts(), G = goalsBy();
   const slotOf = {}; Object.entries(curMap).forEach(([k, id]) => slotOf[id] = k);
   const SL = sysSlots(curSys()), order = id => { const k = slotOf[id]; return k ? SL.findIndex(s => s[0] === k) : 99; };
   const ps = S.players.filter(p => p.conv);
@@ -1022,14 +1033,14 @@ function renderPlayers(){
     const a = atts.find(x => x.pid === p.id), k = slotOf[p.id];
     return `<div class="pl on ${a ? 'hurt' : ''}">
       <div class="pl-main" data-act="sub-out" data-id="${p.id}"><span class="dor ${k === 'por' ? 'gk' : ''}">${esc(p.dorsal)}</span>
-        <span class="nm">${esc(p.corto || p.nombre)}<small>${k ? slotLbl(curSys(), k) + ' · ' : ''}${esc(posStr(p.pos || ''))}</small>${a ? '<span class="tag">Fuera por atención</span>' : ''}</span>
+        <span class="nm">${esc(p.corto || p.nombre)}${goalBadge(G[p.id])}<small>${k ? slotLbl(curSys(), k) + ' · ' : ''}${esc(posStr(p.pos || ''))}</small>${a ? '<span class="tag">Fuera por atención</span>' : ''}</span>
         <span class="pm">${d.mins[p.id]}'</span></div>
       <div class="pl-acts"><button data-act="sub-out" data-id="${p.id}" title="Cambio" aria-label="Cambio de ${esc(p.corto || p.nombre)}">${ic('swap')}</button><button data-act="att" data-id="${p.id}" title="Atención: 1' fuera" aria-label="Atención a ${esc(p.corto || p.nombre)}">${ic('att')}</button></div>
     </div>`;
   }).join('') || '<em class="note">Sin titulares. Márcalas en Ajustes o toca una jugadora del banquillo.</em>';
   el('bench').innerHTML = bench.map(p => `<div class="pl">
       <div class="pl-main" data-act="sub-in" data-id="${p.id}"><span class="dor ${isGK(p) ? 'gk' : ''}">${esc(p.dorsal)}</span>
-        <span class="nm">${esc(p.corto || p.nombre)}<small>${esc(posStr(p.pos || ''))}</small></span><span class="pm">${d.mins[p.id]}'</span></div>
+        <span class="nm">${esc(p.corto || p.nombre)}${goalBadge(G[p.id])}<small>${esc(posStr(p.pos || ''))}</small></span><span class="pm">${d.mins[p.id]}'</span></div>
     </div>`).join('') || '<em class="note">Nadie en el banquillo</em>';
   let bn = '';
   if (S.clock.phase === 'DT') bn = `<div class="banner dt">${ic('half')}<span><b>Descanso.</b> Los cambios que hagas ahora NO cuentan como ventana. Pulsa «Iniciar 2ºT» cuando empiece la segunda parte.</span></div>`;
@@ -1404,7 +1415,16 @@ function renderSheet(){
   </div>
   <div class="sh-note">Titulares: X = empezó el partido en el campo. Cambios: el número pequeño junto al dorsal que entra indica la parte (1º, 2º o TD = tiempo de descanso). Minutos acumulados (2ºT = ${hm}-${hm * 2}). Ventanas: máximo ${WINDOWS} por equipo y parte; TD ✓ = hubo cambios en el descanso (no cuentan como ventana)${dtL ? `: ${esc(C.shortL)} ${dtL} cambio${dtL > 1 ? 's' : ''}` : ''}.</div>
   <div class="sh-foot">by Curro García</div>`;
+  fitSheet();
 }
+/* en pantalla la hoja se encoge para caber entera (al imprimir manda @media print) */
+function fitSheet(){
+  const sh = el('sheet'), w = sh.parentElement.clientWidth;
+  if (!w) return;
+  sh.style.setProperty('--fit', 1);
+  sh.style.setProperty('--fit', Math.min(1, w / sh.offsetWidth).toFixed(3));
+}
+window.addEventListener('resize', () => { if (tab === 'sheet') fitSheet(); });
 
 /* ---------- ajustes ---------- */
 function renderCfg(){
