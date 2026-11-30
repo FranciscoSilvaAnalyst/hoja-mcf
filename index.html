@@ -148,6 +148,8 @@ h3 small{font-weight:500;text-transform:none;letter-spacing:0;font-size:14px}
 #pitch .gb{position:absolute;top:-9px;left:calc(100% - 12px);margin:0;min-width:22px;height:22px;padding:0 3px;justify-content:center;border-radius:11px;background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.35)}
 #pitch .gb .ic{width:16px;height:16px}
 #pitch .gb b{font-size:17px;padding-top:3px}
+/* minutos jugados en la ficha del campo: esquina superior izquierda, crece hacia fuera */
+#pitch .mb{position:absolute;top:-7px;right:calc(100% - 10px);height:18px;min-width:22px;padding:2px 4px 0;border-radius:5px;background:var(--navy);color:#fff;border:1.5px solid #fff;font-family:var(--num);font-weight:600;font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;box-shadow:0 1px 3px rgba(0,0,0,.35);white-space:nowrap}
 
 .evcol h4{margin:0 0 8px;min-height:22px;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--blue-tx);display:flex;align-items:center;justify-content:center;gap:8px}
 .evcol h4 img{width:22px;height:22px;object-fit:contain}
@@ -752,10 +754,13 @@ const PITCH_SVG = `<svg class="lines" viewBox="0 0 68 105" preserveAspectRatio="
 let selSlot = null;
 function pitchHTML(map, small){
   const hurt = new Set(activeAtts().map(a => a.pid)), gl = small ? {} : goalsBy();
+  // minutos jugados: el mismo valor de derive() que la lista y la hoja (solo se muestra, no se calcula nada nuevo)
+  const mins = small || pitchMode() === 'pre' ? null : derive().mins;
   return PITCH_SVG + sysSlots(curSys()).map(([k, l, x, y]) => {
     const p = map[k] && P(map[k]);
+    const mb = p && mins ? `<span class="mb" title="Minutos jugados">${mins[p.id]}'</span>` : '';
     return `<div class="slot ${p ? '' : 'empty'} ${!small && selSlot === k ? 'sel' : ''} ${!small && p && hurt.has(p.id) ? 'hurt' : ''}" data-slot="${k}" style="left:${x}%;top:${y}%">
-      <div class="tok ${k === 'por' ? 'gk' : ''}">${p ? esc(p.dorsal) + goalBadge(gl[p.id]) : l}</div><div class="tn">${p ? esc(p.corto || p.nombre) : ''}</div></div>`;
+      <div class="tok ${k === 'por' ? 'gk' : ''}">${p ? esc(p.dorsal) + mb + goalBadge(gl[p.id]) : l}</div><div class="tn">${p ? esc(p.corto || p.nombre) : ''}</div></div>`;
   }).join('');
 }
 function pitchMode(){ const ph = S.clock.phase; return ph === 'pre' ? 'pre' : ph === 'FIN' ? 'ro' : 'live'; }
